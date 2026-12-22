@@ -2,11 +2,12 @@
 import TextColor from "@/components/ui/TextColor";
 import DropDownMenuLinks from "./components/DropDownMenuLinks";
 import Links from "./components/Links";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 import { cn } from "@/lib/utils";
 import { navSubjectManager } from "@/lib/nav.service";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const sections = [
   "home",
@@ -19,6 +20,7 @@ const sections = [
 
 const Header = (): React.ReactNode => {
   const locale = useLocale();
+  const tA11y = useTranslations("A11Y");
   const [showNav, setShowNav] = useState(false);
   useEffect(() => {
     const subject = navSubjectManager.getSubject();
@@ -74,20 +76,30 @@ const Header = (): React.ReactNode => {
       >
         <Link href={`/${locale}`} className="ml-5 font-bold text-lg whitespace-nowrap">Bruno <TextColor>Pons</TextColor></Link>
 
-        <div className="mr-4 h-full lg:hidden flex items-center justify-center">
-          <DropDownMenuLinks />
-        </div>
+        <div className="mr-4 h-full flex flex-1 items-center justify-end gap-2 xl:gap-3 min-w-0">
+          <nav
+            aria-label={tA11y("NAV")}
+            className={cn(
+              "bg-transparent h-full",
+              "hidden lg:flex flex-row justify-end items-center gap-0 xl:gap-1")}
+          >
+            <Links activeSection={activeSection} />
+          </nav>
 
-        <nav
-          className={cn(
-            "mr-4",
-            "bg-transparent w-full h-full",
-            "hidden lg:flex flex-row justify-end items-center gap-1")}
-        >
-          <Links activeSection={activeSection} />
-        </nav>
+          <span aria-hidden="true" className="hidden xl:block h-6 w-px bg-white/15" />
+
+          <LanguageSwitcher />
+
+          <div className="h-full lg:hidden flex items-center justify-center">
+            <DropDownMenuLinks />
+          </div>
+        </div>
       </header>
       <nav
+        id="mobile-nav"
+        aria-label={tA11y("NAV")}
+        inert={!showNav}
+        aria-hidden={!showNav}
         className={cn(
           "fixed top-20 left-[10vw] right-[10vw] z-45 lg:hidden",
           "flex flex-col items-stretch py-2",

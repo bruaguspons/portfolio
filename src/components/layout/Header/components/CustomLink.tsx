@@ -21,7 +21,7 @@ const CustomLink = ({ id, activeSection, label }: Props): React.ReactNode => {
         "hover:text-blue-500",
         
         "active:scale-95 active:lg:scale-100 active:bg-zinc-700 lg:active:bg-transparent",
-        "rounded-md px-2",
+        "rounded-md px-2 lg:px-1.5 xl:px-2",
 
         "after:absolute after:bottom-1 after:left-1/2 after:h-0.5 after:bg-blue-500",
         "after:transition-all after:duration-300 after:-translate-x-1/2",
