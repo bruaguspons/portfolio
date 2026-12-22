@@ -43,6 +43,7 @@ next-env.d.ts
 
 # claude code
 CLAUDE.md
+AGENTS.md
 .claude/
 skills-lock.json
 .atl
