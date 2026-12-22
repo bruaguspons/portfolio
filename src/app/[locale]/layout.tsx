@@ -11,6 +11,7 @@ import {
   SITE_OG_IMAGE,
   OG_LOCALES,
 } from "@/lib/site";
+import { CAREER_START, fullYearsSince } from "@/lib/career";
 import NextIntlProvider from "@/components/providers/NextIntlProvider";
 
 import Header from "@/components/layout/Header/Header";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "META" });
   const title = t("TITLE");
-  const description = t("DESCRIPTION");
+  const description = t("DESCRIPTION", { years: fullYearsSince(CAREER_START, new Date()) });
   const url = siteUrl(`${locale}/`);
 
   return {
@@ -93,6 +94,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const messages = await getMessages();
+  const tA11y = await getTranslations({ locale, namespace: "A11Y" });
 
   return (
     <html
@@ -107,14 +109,29 @@ export default async function LocaleLayout({
           "antialiased flex min-h-screen flex-col text-neutral-50 bg-transparent"
         )}
       >
+        <a
+          href="#main-content"
+          className={cn(
+            "sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000]",
+            "focus:rounded-xl focus:bg-navy-950 focus:px-5 focus:py-3 focus:font-semibold focus:text-neutral-50",
+            "focus:outline-2 focus:outline-offset-2 focus:outline-blue-500"
+          )}
+        >
+          {tA11y("SKIP_LINK")}
+        </a>
+        <noscript>
+          <style>{"[data-aos]{opacity:1 !important;transform:none !important}"}</style>
+        </noscript>
         <NextIntlProvider messages={messages} locale={locale}>
           <AOSProvider>
             <GrainientWithLoader />
             <GreyBg />
             <Header />
             <main
+              id="main-content"
+              tabIndex={-1}
               className={cn(
-                "relative z-10 flex grow flex-col items-start justify-center",
+                "relative z-10 flex grow flex-col items-start justify-center focus:outline-none",
                 "w-full px-[10vw]"
               )}
             >

@@ -1,6 +1,6 @@
 export interface ExperienceItem {
   TITLE: string;
   CONTENT: (string | { highlight: string })[][];
-  DATE: string;
+  ID: string;
   IMAGE_SRC: string;
 }

@@ -5,7 +5,8 @@ import Subtitle from "@/components/ui/Subtitle";
 import TextColor from "@/components/ui/TextColor";
 import TextContent from "@/components/ui/TextContent";
 import Timeline, { type TimelineItem } from "@/components/ui/Timeline";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { EDUCATION, findEntry, formatPeriod, yearOf } from "@/lib/career";
 import type { ClassValue } from "clsx";
 
 interface Props {
@@ -15,7 +16,18 @@ interface Props {
 const Education = ({ headerHeight }: Props): React.ReactNode => {
   const t = useTranslations("EDUCATION");
   const content = t.raw("CONTENT") as (string | { highlight: string })[][];
-  const items = t.raw("ITEMS") as TimelineItem[];
+  const locale = useLocale();
+  const rawItems = t.raw("ITEMS") as (TimelineItem & { ID: string })[];
+  const items: TimelineItem[] = rawItems.map(({ ID, TITLE, CONTENT }) => {
+    const { start, end } = findEntry(EDUCATION, ID);
+    return {
+      TITLE,
+      DATE: formatPeriod(start, end, locale, t("PRESENT")),
+      CONTENT: CONTENT?.map((text) =>
+        text.replace("{year}", end ? String(yearOf(end)) : ""),
+      ),
+    };
+  });
 
   return (
     <Section id="education" headerHeight={headerHeight}>

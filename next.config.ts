@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
     basePath: "/portfolio",
     trailingSlash: true,
   }),
+  env: {
+    NEXT_PUBLIC_BUILD_TIME: new Date().toISOString(),
+  },
   images: {
     unoptimized: true,
   },

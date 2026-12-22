@@ -1,5 +1,7 @@
 {
     "ABOUT": {
+        "YEAR": "year",
+        "YEARS": "years",
         "TITLE": {
             "1": "Who ",
             "2": "am I",
@@ -8,16 +10,10 @@
         "CONTENT": [
             [
                 "I'm Bruno, a software developer with more than ",
-                { "highlight": "three years" },
+                { "highlight": "{years}" },
                 " of production experience. I hold a degree as a ",
                 { "highlight": "Computer Science Analyst" },
-                " from Universidad de la República and I am currently working on my ",
-                { "highlight": "Computer Engineering thesis" },
-                ". I specialize in React, Next.js, and TypeScript on the ",
-                { "highlight": "front-end" },
-                ", and Node.js, Python, and Java on the ",
-                { "highlight": "back-end" },
-                ", to create modern and efficient solutions."
+                " from Universidad de la República and I am currently working on my Computer Engineering thesis. I specialize in React, Next.js, and TypeScript on the front-end, and Node.js, Python, and Java on the back-end, to create modern and efficient solutions."
             ],
             [
                 "I have participated in the development of high-traffic digital products and in the ",
@@ -25,9 +21,7 @@
                 " to automate processes and improve user experience."
             ],
             [
-                "I am especially interested in building ",
-                { "highlight": "clean, scalable, and well-designed software" },
-                ", tackling challenging problems and constantly exploring new technologies."
+                "I am especially interested in building clean, scalable, and well-designed software, tackling challenging problems and constantly exploring new technologies."
             ],
             [
                 "Outside of work and study, I enjoy continuing to learn by solving problems on HackerRank, reading about technology, and playing chess."
@@ -35,41 +29,48 @@
         ]
     },
     "EXPERIENCE": {
+        "PRESENT": "Present",
         "TITLE": {
             "1": "Work ",
             "2": "Experience"
         },
         "ITEMS": [
             {
-                "DATE": "Jan 2023 - Present",
+                "ID": "infocasas",
+                "TITLE": "InfoCasas",
+                "CONTENT": [
+                    [
+                        "I recently joined ",
+                        { "highlight": "InfoCasas" },
+                        " as a ",
+                        { "highlight": "Backend Developer" },
+                        ", working on the services behind one of the leading real estate platforms in the region."
+                    ]
+                ],
+                "IMAGE_SRC": "/infocasas.webp"
+            },
+            {
+                "ID": "montevideo-comm",
                 "TITLE": "Montevideo COMM",
                 "CONTENT": [
                     [
-                        "I am part of the development team at ",
+                        "I was part of the development team at ",
                         { "highlight": "Montevideo COMM" },
                         " as a ",
                         { "highlight": "Full Stack Developer" },
-                        ", where I take part in the design, development, and maintenance of ",
-                        { "highlight": "high-traffic digital products" },
-                        ", as well as building ",
-                        { "highlight": "custom applications for clients" },
-                        ". I work across front-end and back-end, and contribute to architecture decisions and continuous delivery."
+                        ", where I took part in the design, development, and maintenance of high-traffic digital products, as well as building custom applications for clients. I worked across front-end and back-end, and contributed to architecture decisions and continuous delivery."
                     ],
                     [
-                        "I have built and maintained features for ",
+                        "I built and maintained features for ",
                         { "highlight": "Montevideo Portal" },
-                        ", a platform used by thousands of users. I have also implemented ",
-                        { "highlight": "applied AI" },
-                        " solutions, integrating ",
+                        ", a platform used by thousands of users. I also implemented applied AI solutions, integrating ",
                         { "highlight": "large language models (LLMs)" },
                         " into production workflows to automate internal processes and enrich the user experience."
                     ],
                     [
-                        "I have also built multiple projects integrating ",
+                        "I also built multiple projects integrating ",
                         { "highlight": "artificial intelligence" },
-                        ", creating features to ",
-                        { "highlight": "automate processes" },
-                        " and improve the user experience across different platforms."
+                        ", creating features to automate processes and improve the user experience across different platforms."
                     ]
                 ],
                 "IMAGE_SRC": "/montevideo-comm.webp"
@@ -77,6 +78,7 @@
         ]
     },
     "EDUCATION": {
+        "PRESENT": "Present",
         "TITLE": {
             "1": "My ",
             "2": "Education"
@@ -87,31 +89,27 @@
                 { "highlight": "Computer Engineering" },
                 " at Universidad de la República, where I previously obtained the title of ",
                 { "highlight": "Computer Science Analyst" },
-                ". My education provided me with a solid foundation in ",
-                { "highlight": "programming, algorithms, and data structures" },
-                ", as well as databases and software engineering."
+                ". My education provided me with a solid foundation in programming, algorithms, and data structures, as well as databases and software engineering."
             ],
             [
-                "I complement this knowledge with experience in ",
-                { "highlight": "web application development" },
-                " and exploration of modern technologies such as ",
+                "I complement this knowledge with experience in web application development and exploration of modern technologies such as ",
                 { "highlight": "artificial intelligence" },
                 ", combining academic training, personal projects, and professional experience to build efficient and scalable solutions."
             ]
         ],
         "ITEMS": [
             {
-                "DATE": "Mar 2021 - Jan 2026",
+                "ID": "analyst",
                 "TITLE": "Computer Science Analyst — Universidad de la República",
                 "CONTENT": [
                     "Intermediate degree within the Computer Engineering program. Training in programming, algorithms, data structures, and databases, complemented with academic projects that strengthened my development and problem-solving skills."
                 ]
             },
             {
-                "DATE": "Mar 2021 - Dec 2026",
+                "ID": "engineering",
                 "TITLE": "Computer Engineering — Universidad de la República",
                 "CONTENT": [
-                    "Bachelor’s degree expected in 2026. Education in computer science, software architecture, and systems development, complemented with self-learning and personal projects."
+                    "Bachelor’s degree expected in {year}. Education in computer science, software architecture, and systems development, complemented with self-learning and personal projects."
                 ]
             }
         ]
@@ -121,36 +119,23 @@
             "1": "My ",
             "2": "Projects"
         },
-        "ITEMS": [
-            {
-                "TITLE": "Spotify Clone",
-                "CONTENT": "A simplified clone of the Spotify application, built with TypeScript + React + Express.",
-                "IMAGE_URL": "/spotifyClone.webp",
-                "GITHUB_URL": "https://github.com/bruaguspons/spotify-clone-react",
-                "APP_URL": "",
-                "COMMING_SOON": false
-            },
-            {
-                "TITLE": "Space Invader",
-                "CONTENT": "Recreated from the classic arcade game Space Invaders, built entirely with TypeScript.",
-                "IMAGE_URL": "/spaceInvaders.webp",
-                "GITHUB_URL": "https://github.com/bruaguspons/SpaceInvaders",
-                "APP_URL": "https://bruaguspons.github.io/SpaceInvaders/",
-                "COMMING_SOON": false
-            },
-            {
-                "TITLE": "Chess + AI",
-                "CONTENT": "The classic chess game, but the computer moves are powered by artificial intelligence.",
-                "IMAGE_URL": "/knight.svg",
-                "GITHUB_URL": "",
-                "APP_URL": "",
-                "COMMING_SOON": true
-            }
-        ],
-        "COMMING_SOON_TEXT": "Coming soon...",
-        "GITHUB_MORE_INFO": "For more information, check the code by clicking the image below:",
-        "APP_MORE_INFO": "Click the button below to try the application:",
-        "APP_BUTTON_TEXT": "Try it!"
+        "ITEMS": {
+            "fjm": "Fast and simple Java version manager, built in Rust.",
+            "kotlin": "E-commerce platform built from independently deployable microservices (product, cart and user) using hexagonal architecture, an API gateway, async events and circuit breakers.",
+            "java": "The same microservices e-commerce platform, implemented in Java 25 and Spring Boot with hexagonal architecture and the outbox pattern.",
+            "chess": "Interactive chess game with the standard rules: move validation, check, checkmate and castling.",
+            "spotify": "Full-stack Spotify clone with authentication, a React front end and an Express API.",
+            "space": "A take on the classic Space Invaders arcade game, built with TypeScript.",
+            "patterns": "Design patterns implemented in TypeScript, Go and Python to compare each language's syntax, typing and philosophy."
+        },
+        "VIEW_CODE": "View {name} source on GitHub",
+        "VIEW_DEMO": "View {name} live demo",
+        "CODE": "Code",
+        "DEMO": "Demo"
+    },
+    "HERO": {
+        "CTA_CONTACT": "Contact me",
+        "CTA_CV": "Download CV"
     },
     "CONTACT": {
         "TITLE": {
@@ -204,7 +189,8 @@
         ],
         "SUBMIT_ERROR": "An error has occurred. Please try again later.",
         "SUBMIT_SUCCESS": "Your email has been sent successfully! I will reply as soon as possible. Thank you for reaching out!",
-        "SEND_TEXT": "Send"
+        "SEND_TEXT": "Send",
+        "SENDING_TEXT": "Sending..."
     },
     "SETTINGS": {
         "THEME_SWITCH": "Change theme:",
@@ -212,7 +198,7 @@
     },
     "META": {
         "TITLE": "Bruno Pons | Full Stack Developer",
-        "DESCRIPTION": "Full Stack Developer with 3+ years of production experience, building high-traffic digital products, custom applications, and applied artificial intelligence solutions."
+        "DESCRIPTION": "Full Stack Developer with {years}+ {years, plural, one {year} other {years}} of production experience, building high-traffic digital products, custom applications, and applied artificial intelligence solutions."
     },
     "NAV": {
         "HOME": "Home",
@@ -243,7 +229,15 @@
         "GITHUB": "GitHub profile",
         "LINKEDIN": "LinkedIn profile",
         "EMAIL": "Send an email",
-        "CV": "View CV (PDF)"
+        "CV": "View CV (PDF)",
+        "SKIP_LINK": "Skip to content",
+        "NAV": "Main navigation",
+        "LANGUAGE": "Change language",
+        "SOCIAL_PANEL": "Social links and CV"
+    },
+    "LANGUAGES": {
+        "en": "English",
+        "es": "Español"
     },
     "SOCIAL": {
         "GITHUB": "GitHub",

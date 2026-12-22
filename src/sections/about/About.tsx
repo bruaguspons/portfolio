@@ -4,7 +4,9 @@ import Section from "@/components/ui/Section";
 import Subtitle from "@/components/ui/Subtitle";
 import TextColor from "@/components/ui/TextColor";
 import TextContent from "@/components/ui/TextContent";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { CAREER_START, fullYearsSince, spellNumber } from "@/lib/career";
+import { useCurrentDate } from "@/hooks/useCurrentDate";
 import type { ClassValue } from "clsx";
 
 interface Props {
@@ -14,6 +16,9 @@ interface Props {
 const About = ({ headerHeight }: Props): React.ReactNode => {
   const t = useTranslations("ABOUT");
   const content = t.raw("CONTENT") as (string | { highlight: string })[][];
+  const locale = useLocale();
+  const years = fullYearsSince(CAREER_START, useCurrentDate());
+  const yearsText = `${spellNumber(years, locale)} ${t(years === 1 ? "YEAR" : "YEARS")}`;
 
   return (
     <Section id="about" headerHeight={headerHeight}>
@@ -23,7 +28,7 @@ const About = ({ headerHeight }: Props): React.ReactNode => {
         {t("TITLE.3")}
       </Subtitle>
 
-      <TextContent CONTENT={content} />
+      <TextContent CONTENT={content} values={{ years: yearsText }} />
 
     </Section>
   );
