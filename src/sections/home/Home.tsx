@@ -17,29 +17,54 @@ import FlipTitle from "./components/FlipTitle";
 import Postgresql from "@/icons/tech/Postgresql";
 import Section from "@/components/ui/Section";
 import Image from "next/image";
-import { siteUrl } from "@/lib/site";
+import { cvUrl, assetUrl } from "@/lib/site";
+import { useLocale, useTranslations } from "next-intl";
 import Spring from "@/icons/tech/Spring";
 
 interface Props {
   headerHeight: ClassValue;
 }
 
+const CTA_BASE =
+  "inline-flex min-h-11 items-center justify-center rounded-xl px-6 py-2.5 text-base font-semibold motion-safe:transition motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95";
+
 const Home = ({headerHeight}: Props): React.ReactNode => {
+  const t = useTranslations("HERO");
+  const locale = useLocale();
+
   return (
     <Section id="home" className="h-dvh min-h-dvh flex flex-col" headerHeight={headerHeight}>
-      <div className="grow flex flex-col items-center ">
-        <div className="w-full flex-1 flex flex-col-reverse md:flex-row items-center justify-center md:justify-between max-w-196 xl:max-w-5xl 2xl:max-w-6xl">
-          <FlipTitle />
+      <div className="grow flex flex-col items-center">
+        <div className="w-full flex-1 flex flex-col-reverse md:flex-row items-center justify-center md:justify-between gap-6 md:gap-8 max-w-196 xl:max-w-5xl 2xl:max-w-6xl">
+          <div className="flex flex-col items-center sm:items-start gap-6 xl:gap-8">
+            <FlipTitle />
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+              <a
+                href="#contact"
+                className={`${CTA_BASE} bg-linear-to-r from-blue-500 to-cyan-400 text-navy-950 hover:brightness-110`}
+              >
+                {t("CTA_CONTACT")}
+              </a>
+              <a
+                href={cvUrl(locale)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${CTA_BASE} border border-white/30 text-neutral-50 hover:border-blue-400 hover:bg-white/10`}
+              >
+                {t("CTA_CV")}
+              </a>
+            </div>
+          </div>
           <Image
-            className="flex-none h-auto w-2/3 md:h-auto md:w-2/5 aspect-square mb-10 md:mb-0 rounded-full object-cover"
-            src={siteUrl("bruno_pons.jpeg")}
-            alt="bruno pons"
+            className="flex-none h-auto w-1/2 sm:w-2/5 md:w-2/5 aspect-square rounded-full object-cover"
+            src={assetUrl("bruno_pons.webp")}
+            alt="Bruno Pons"
+            sizes="(min-width: 768px) 40vw, 50vw"
             width={600}
             height={600}
             fetchPriority="high"
             loading="eager"
           />
-
         </div>
 
         <div className="w-full mb-6">
@@ -64,8 +89,6 @@ const Home = ({headerHeight}: Props): React.ReactNode => {
           </Carousel>
         </div>
       </div>
-
-
     </Section>
   );
 };
