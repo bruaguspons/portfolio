@@ -13,9 +13,24 @@ export function siteUrl(path = ""): string {
   return `${SITE_URL}/${path.replace(/^\/+/, "")}`;
 }
 
+// Must match `basePath` in next.config.ts.
+const BASE_PATH = process.env.NODE_ENV === "production" ? "/portfolio" : "";
+
+// Root-relative URL for a file in public/. Use it for in-page assets (images, PDFs) so they
+// load from whatever host and port serves the page; keep siteUrl for absolute metadata URLs.
+export function assetUrl(path: string): string {
+  return `${BASE_PATH}/${path.replace(/^\/+/, "")}`;
+}
+
+// Locale-specific CV pdf; `cacheBust` is an optional query token to bypass stale caches.
+export function cvUrl(locale: string, cacheBust = ""): string {
+  const query = cacheBust ? `?${cacheBust}` : "";
+  return assetUrl(`CV_BRUNO_PONS_${locale.toUpperCase()}.pdf${query}`);
+}
+
 export const SITE_ICONS = {
-  default: siteUrl("favicon.svg"),
-  dark: siteUrl("favicon-dark.svg"),
+  default: assetUrl("favicon.svg"),
+  dark: assetUrl("favicon-dark.svg"),
 };
 
 export const SITE_ICON_LINKS: NonNullable<Metadata["icons"]> = {
