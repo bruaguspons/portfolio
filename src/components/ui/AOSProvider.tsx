@@ -13,6 +13,7 @@ export default function AOSProvider({
     AOS.init({
       once: true,
       duration: 800,
+      disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       easing: "ease-out-cubic",
     });
   }, []);

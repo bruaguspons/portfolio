@@ -146,12 +146,17 @@
 /* === Loading Screen === */
 .loading-screen {
   background-color: #030b10;
-  animation: loading-fade-out 600ms ease-out 1200ms forwards;
+  /* Safety net: if JS never runs, the overlay still fades out by itself. */
+  animation: loading-fade-out 400ms ease-out 2500ms forwards;
+}
+
+.loading-screen[data-state="done"] {
+  animation: loading-fade-out 600ms ease-out forwards;
 }
 
 @keyframes loading-fade-out {
   from { opacity: 1; }
-  to { opacity: 0; }
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 .loading-spinner {
@@ -169,6 +174,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .loading-screen {
+    /* No fade: the overlay just disappears (safety net keeps its delay). */
+    animation-duration: 1ms;
+  }
+
+  .loading-screen[data-state="done"] {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+
   .loading-spinner {
     animation: none;
     border-top-color: rgba(255, 255, 255, 0.6);
@@ -190,6 +205,12 @@
     width: max-content;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .animate-carousel {
+      animation: none;
+    }
+  }
+
   /* efecto de desvanecimiento en bordes */
   .carousel-mask {
     mask-image: linear-gradient(
@@ -206,5 +227,55 @@
       black 90%,
       transparent
     );
+  }
+}
+/* === Hero flip title === */
+.flip-title {
+  display: inline-grid;
+  perspective: 1000px;
+}
+
+.flip-word {
+  grid-area: 1 / 1;
+  display: block;
+  animation-duration: 5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  /* Start with the first word fully shown. */
+  animation-delay: -0.5s;
+}
+
+.flip-word-first {
+  animation-name: flip-first;
+}
+
+.flip-word-second {
+  animation-name: flip-second;
+}
+
+@keyframes flip-first {
+  0% { transform: rotateX(90deg); opacity: 0; }
+  10%, 40% { transform: rotateX(0); opacity: 1; }
+  50%, 100% { transform: rotateX(-90deg); opacity: 0; }
+}
+
+@keyframes flip-second {
+  0%, 50% { transform: rotateX(90deg); opacity: 0; }
+  60%, 90% { transform: rotateX(0); opacity: 1; }
+  100% { transform: rotateX(-90deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-word {
+    animation: none;
+  }
+
+  .flip-word-first {
+    transform: none;
+    opacity: 1;
+  }
+
+  .flip-word-second {
+    display: none;
   }
 }

@@ -1,3 +1,4 @@
+import { Children, cloneElement, isValidElement } from "react";
 import { cn } from "@/lib/utils";
 import type { ClassValue } from "clsx";
 
@@ -21,16 +22,24 @@ const Carousel = ({ children, className = "", duration = 20 }: Props): React.Rea
 };
 
 const duplicateItems = ({ children }: { children: React.ReactNode[] }): React.ReactNode => {
-  const items = [...children, ...children];
-  return (
-    items
+  const originals = Children.toArray(children);
+  const copies = originals.map((child) =>
+    isValidElement<ItemProps>(child)
+      ? cloneElement(child, { key: `copy-${child.key}`, duplicate: true })
+      : child
   );
+  return [...originals, ...copies];
 };
 
-const Item = ({ children }: { children: React.ReactNode }): React.ReactNode => {
+interface ItemProps {
+  children: React.ReactNode;
+  duplicate?: boolean;
+}
+
+const Item = ({ children, duplicate = false }: ItemProps): React.ReactNode => {
   return (
     <>
-      <div className="shrink-0 grayscale flex justify-center items-center gap-2 text-2xl font-semibold mx-4">{children}</div>
+      <div aria-hidden={duplicate || undefined} className="shrink-0 grayscale flex justify-center items-center gap-2 text-2xl font-semibold mx-4">{children}</div>
     </>
   );
 };
