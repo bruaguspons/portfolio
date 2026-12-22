@@ -9,13 +9,15 @@ interface Props {
   submitError: string;
   submitSuccess: string;
   sendText: string;
+  sendingText: string;
 }
 
 const ContactForm = ({
   fields,
   submitError,
   submitSuccess,
-  sendText
+  sendText,
+  sendingText
 }: Props): React.ReactNode => {
   "use no memo";
 
@@ -50,15 +52,17 @@ const ContactForm = ({
       })}
 
       <div className="md:col-span-2 flex flex-col gap-2">
-        <ButtonSubmit loading={isSubmitting}>
+        <ButtonSubmit loading={isSubmitting} loadingText={sendingText}>
           {sendText}
         </ButtonSubmit>
-        {isSubmitSuccessful && (
-          <p className="text-green-400 text-sm text-center">{submitSuccess}</p>
-        )}
-        {errors.root?.serverError && (
-          <p className="text-red-400 text-sm text-center">{errors.root.serverError.message}</p>
-        )}
+        <div role="status" aria-live="polite">
+          {isSubmitSuccessful && (
+            <p className="text-green-400 text-sm text-center">{submitSuccess}</p>
+          )}
+          {errors.root?.serverError && (
+            <p className="text-red-400 text-sm text-center">{errors.root.serverError.message}</p>
+          )}
+        </div>
       </div>
     </form>
   );

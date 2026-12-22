@@ -3,7 +3,7 @@
 import Grainient from "@/components/Grainient";
 
 const GrainientBackground = (): React.ReactNode => (
-  <div className="fixed inset-0 -z-10">
+  <div aria-hidden="true" className="fixed inset-0 -z-10">
     <Grainient
       colorBalance={0.0}
       warpStrength={0.4}

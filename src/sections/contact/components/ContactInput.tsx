@@ -26,11 +26,18 @@ const ContactInput = ({
 }: Props): React.ReactNode => {
 
   const baseClass =
-    "w-full rounded-xl px-4 py-3 bg-white/5 border backdrop-blur-md placeholder-white/50 transition-all duration-300 focus:outline-none";
+    "w-full rounded-xl px-4 py-3 bg-white/5 border backdrop-blur-md placeholder-white/60 transition-all duration-300 focus:outline-none";
 
   const errorClass = error
     ? "border-red-400"
     : "border-white/20 focus:border-blue-400";
+
+  const errorId = `${id}-error`;
+  const a11yProps = {
+    "aria-required": required ? true : undefined,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": error ? errorId : undefined,
+  } as const;
 
   const inputProps = register(id, {
     required: required ? (errors?.empty || true) : false,
@@ -60,6 +67,7 @@ const ContactInput = ({
           autoComplete={autocomplete}
           placeholder={label}
           className={cn(baseClass, errorClass)}
+          {...a11yProps}
           {...inputProps}
         />
       ) : (
@@ -69,11 +77,12 @@ const ContactInput = ({
           autoComplete={autocomplete}
           placeholder={label}
           className={cn(baseClass, errorClass)}
+          {...a11yProps}
           {...inputProps}
         />
       )}
 
-      <span className={cn("text-red-400 text-sm", error ? "fade-in" : "fade-out")}>
+      <span id={errorId} className={cn("text-red-400 text-sm", error ? "fade-in" : "fade-out")}>
         {error?.message}
       </span>
 

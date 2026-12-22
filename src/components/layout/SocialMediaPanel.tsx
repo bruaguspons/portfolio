@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { greyBgSubjectManager } from "@/lib/greyBg.service";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,7 @@ import CloseSocialMediaPanel from "./CloseSocialMediaPanel";
 import GradientIcon from "./icons/GradientIcon";
 
 import { randomString } from "@/lib/randomString";
-import { siteUrl } from "@/lib/site";
+import { cvUrl } from "@/lib/site";
 
 export default function SocialMediaPanel(): React.ReactNode {
   const t = useTranslations("A11Y");
@@ -17,6 +17,8 @@ export default function SocialMediaPanel(): React.ReactNode {
   const locale = useLocale();
   const [token, setToken] = useState("");
   const [showPanel, setShowPanel] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     setTimeout(() => setToken(randomString()), 0);
@@ -26,8 +28,60 @@ export default function SocialMediaPanel(): React.ReactNode {
     return (): void => sub.unsubscribe();
   }, []);
 
+  // Move focus into the drawer when it opens and back to the trigger when it closes.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (showPanel) {
+      panel?.querySelector<HTMLElement>("button")?.focus();
+    } else if (wasOpen.current) {
+      const active = document.activeElement;
+      if (!active || active === document.body || panel?.contains(active)) {
+        document.getElementById("infoTag")?.focus();
+      }
+    }
+    wasOpen.current = showPanel;
+  }, [showPanel]);
+
+  useEffect(() => {
+    if (!showPanel) return;
+
+    const onKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === "Escape") {
+        greyBgSubjectManager.setSubject(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      // Keep keyboard focus inside the open drawer (modal dialog behavior).
+      const focusable = panelRef.current?.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])"
+      );
+      if (!focusable || focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      const outside = !panelRef.current?.contains(active);
+      if (e.shiftKey && (active === first || outside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || outside)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return (): void => document.removeEventListener("keydown", onKeyDown);
+  }, [showPanel]);
+
   return (
     <div
+      id="social-panel"
+      ref={panelRef}
+      inert={!showPanel}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("SOCIAL_PANEL")}
       className={cn(
         "fixed right-0 z-70 h-full w-full bg-navy-950 transition-transform duration-300 ease-in-out",
         "sm:w-48 sm:rounded-l-3xl sm:shadow-2xl sm:shadow-black",
@@ -72,7 +126,6 @@ export default function SocialMediaPanel(): React.ReactNode {
           desc={tSocial("EMAIL")}
           ariaLabel={t("EMAIL")}
           href="mailto:bruaguspons@gmail.com"
-          target="_blank"
           className="flex w-20"
         >
           {(_color) => (
@@ -86,7 +139,7 @@ export default function SocialMediaPanel(): React.ReactNode {
           gradientName="CV-gradient-dark"
           desc={tSocial("CV")}
           ariaLabel={t("CV")}
-          href={siteUrl(`CV_BRUNO_PONS_${locale.toUpperCase()}.pdf?${token}`)}
+          href={cvUrl(locale, token)}
           target="_blank"
           className="flex w-20"
           viewBox="0 0 24 24"

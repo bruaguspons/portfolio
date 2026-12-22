@@ -1,16 +1,26 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import { greyBgSubjectManager } from "@/lib/greyBg.service";
 
 const InfoTag = (): React.ReactNode => {
   const t = useTranslations("A11Y");
+  const [panelOpen, setPanelOpen] = useState(false);
+
+  useEffect(() => {
+    const sub = greyBgSubjectManager.getSubject().subscribe(setPanelOpen);
+    return (): void => sub.unsubscribe();
+  }, []);
 
   return (
     <button
       id="infoTag"
+      type="button"
+      aria-expanded={panelOpen}
+      aria-controls="social-panel"
       onClick={() => greyBgSubjectManager.setSubject(true)}
       aria-label={t("INFO")}
-      className="fixed bottom-10 right-0 h-14 w-20 bg-linear-to-r from-blue-500 to-cyan-400 rounded-s-full translate-x-5 hover:translate-x-0 transition-transform duration-150 z-20 p-1 cursor-pointer"
+      className="fixed bottom-10 right-0 h-14 w-20 bg-linear-to-r from-blue-500 to-cyan-400 rounded-s-full translate-x-0 md:translate-x-5 md:hover:translate-x-0 focus-visible:translate-x-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-transform duration-150 z-20 p-1 cursor-pointer"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

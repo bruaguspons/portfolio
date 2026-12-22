@@ -36,6 +36,7 @@ export default function GradientIcon({
       desc={desc}
       href={href}
       target={target}
+      rel={target === "_blank" ? "noopener noreferrer" : undefined}
       ariaLabel={ariaLabel}
       onMouseEnter={() => setActive(true)}
       onMouseLeave={() => setActive(false)}

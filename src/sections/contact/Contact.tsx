@@ -27,6 +27,7 @@ const Contact = ({ headerHeight }: Props): React.ReactNode => {
           submitError={t("SUBMIT_ERROR")}
           submitSuccess={t("SUBMIT_SUCCESS")}
           sendText={t("SEND_TEXT")}
+          sendingText={t("SENDING_TEXT")}
         />
       </div>
 
