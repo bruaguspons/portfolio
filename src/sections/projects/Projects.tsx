@@ -1,79 +1,71 @@
-"use client";
-
-import { useState } from "react";
 import Subtitle from "@/components/ui/Subtitle";
 import TextColor from "@/components/ui/TextColor";
 import { useTranslations } from "next-intl";
 import ProjectItem from "./components/ProjectItem";
 import type { ClassValue } from "clsx";
 import Section from "@/components/ui/Section";
-import { siteUrl } from "@/lib/site";
+import { assetUrl } from "@/lib/site";
 import type { Project } from "./types/project";
 
 interface Props {
   headerHeight: ClassValue;
 }
 
-const isTouchDevice = (): boolean =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(hover: none)").matches;
-
 const LIST_OF_PROJECTS: Project[] = [
   {
+    id: "fjm",
     title: "Fast Java Manager",
-    imgUrl: siteUrl("projects/fjm.png"),
-    link: "https://github.com/bruaguspons/fjm"
+    imgUrl: assetUrl("projects/fjm.webp"),
+    repoUrl: "https://github.com/bruaguspons/fjm",
+    tags: ["Rust", "CLI"]
   },
   {
+    id: "kotlin",
     title: "Kotlin Microservices Ecommerce",
-    imgUrl: siteUrl("projects/kotlin-icon.svg"),
-    link: "https://github.com/bruaguspons/microservices-kotlin-ecommerce"
+    imgUrl: assetUrl("projects/kotlin-icon.svg"),
+    repoUrl: "https://github.com/bruaguspons/microservices-kotlin-ecommerce",
+    tags: ["Kotlin", "Spring Boot", "RabbitMQ", "Docker"]
   },
   {
+    id: "java",
     title: "Java Microservices Ecommerce",
-    imgUrl: siteUrl("projects/java-icon.svg"),
-    link: "https://github.com/bruaguspons/microservices-java-ecommerce"
+    imgUrl: assetUrl("projects/java-icon.svg"),
+    repoUrl: "https://github.com/bruaguspons/microservices-java-ecommerce",
+    tags: ["Java", "Spring Boot", "RabbitMQ", "Docker"]
   },
   {
+    id: "chess",
     title: "Chess Game",
-    imgUrl: siteUrl("projects/chess-icon.png"),
-    link: "https://github.com/bruaguspons/chess"
+    imgUrl: assetUrl("projects/chess-icon.png"),
+    repoUrl: "https://github.com/bruaguspons/chess",
+    tags: ["React", "TypeScript", "Vite"]
   },
   {
+    id: "spotify",
     title: "Spotify Clone",
-    imgUrl: siteUrl("projects/spotify-icon.svg"),
-    link: "https://github.com/bruaguspons/spotify-clone-react"
+    imgUrl: assetUrl("projects/spotify-icon.svg"),
+    repoUrl: "https://github.com/bruaguspons/spotify-clone-react",
+    tags: ["React", "Express", "Prisma", "PostgreSQL"]
   },
   {
+    id: "space",
     title: "Space Invaders",
-    imgUrl: siteUrl("projects/space-icon.svg"),
-    link: "https://github.com/bruaguspons/SpaceInvaders"
+    imgUrl: assetUrl("projects/space-icon.svg"),
+    repoUrl: "https://github.com/bruaguspons/SpaceInvaders",
+    demoUrl: "https://bruaguspons.github.io/SpaceInvaders/",
+    tags: ["TypeScript", "HTML", "CSS"]
   },
   {
+    id: "patterns",
     title: "Design Patterns",
-    imgUrl: siteUrl("projects/go-icon.svg"),
-    link: "https://github.com/bruaguspons/design-patterns"
+    imgUrl: assetUrl("projects/go-icon.svg"),
+    repoUrl: "https://github.com/bruaguspons/design-patterns",
+    tags: ["Go", "TypeScript", "Python"]
   }
 ];
 
-// Must match the `lg:grid-cols-*` class of the projects grid.
-const COLUMNS = 3;
-const GHOST_COUNT = (COLUMNS - (LIST_OF_PROJECTS.length % COLUMNS)) % COLUMNS;
-
 const Projects = ({ headerHeight }: Props): React.ReactNode => {
   const t = useTranslations("PROJECTS");
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-
-  const handleProjectClick =
-    (index: number) =>
-      (e: React.MouseEvent<HTMLAnchorElement>): void => {
-        if (!isTouchDevice()) return;
-
-        if (activeIndex !== index) {
-          e.preventDefault();
-          setActiveIndex(index);
-        }
-      };
 
   return (
     <Section id="projects" headerHeight={headerHeight}>
@@ -83,28 +75,22 @@ const Projects = ({ headerHeight }: Props): React.ReactNode => {
         <TextColor>{t("TITLE.2")}</TextColor>
       </Subtitle>
 
-      <div
+      <ul
         data-aos="zoom-in"
-        className="relative grid grid-cols-1 gap-4 xl:gap-6 mx-auto sm:grid-cols-2 lg:grid-cols-3 max-w-5xl xl:max-w-6xl"
+        className="relative grid grid-cols-1 gap-4 xl:gap-6 mx-auto md:grid-cols-2 lg:grid-cols-3 max-w-5xl xl:max-w-6xl"
       >
-        {LIST_OF_PROJECTS.map((project, index) => (
+        {LIST_OF_PROJECTS.map((project) => (
           <ProjectItem
-            key={`${project.title}-${index}`}
+            key={project.id}
             {...project}
-            active={activeIndex === index}
-            onClick={handleProjectClick(index)}
+            description={t(`ITEMS.${project.id}`)}
+            codeLabel={t("VIEW_CODE", { name: project.title })}
+            demoLabel={t("VIEW_DEMO", { name: project.title })}
+            codeText={t("CODE")}
+            demoText={t("DEMO")}
           />
         ))}
-
-        {Array.from({ length: GHOST_COUNT }).map((_, i) => (
-          <ProjectItem
-            imgUrl=""
-            title
-            key={`${i}-ghost`}
-            className="hidden cursor-not-allowed pointer-events-none min-h-44 opacity-40 lg:block"
-          />
-        ))}
-      </div>
+      </ul>
 
     </Section>
   );

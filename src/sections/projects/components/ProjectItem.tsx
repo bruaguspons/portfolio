@@ -1,82 +1,107 @@
-import { cn } from "@/lib/utils";
-import type { ClassValue } from "clsx";
 import Image from "next/image";
+import type { Project } from "../types/project";
 
-interface Props {
-  imgUrl: string;
-  title: React.ReactNode;
-  link?: string;
-  className?: ClassValue;
-  active?: boolean;
-  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+interface Props extends Project {
+  description: string;
+  codeLabel: string;
+  demoLabel: string;
+  codeText: string;
+  demoText: string;
 }
 
-const ProjectItemContent = ({ title, active, imgUrl }: Pick<Props, "title" | "active" | "imgUrl">): React.ReactNode => (
-  <>
-    {title && (
-      <p
-        className={cn(
-          "absolute z-20 w-full font-bold text-center -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 max-w-[26ch] uppercase",
-          "transition-all duration-300",
-          "group-hover:translate-y-full",
-          active && "translate-y-full"
-        )}
+const ExternalIcon = (): React.ReactNode => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    className="h-4 w-4 flex-none"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+);
+
+const ProjectItem = ({
+  title,
+  imgUrl,
+  repoUrl,
+  demoUrl,
+  tags,
+  description,
+  codeLabel,
+  demoLabel,
+  codeText,
+  demoText
+}: Props): React.ReactNode => (
+  <li
+    className={[
+      "group relative flex flex-col gap-4 p-6 rounded-2xl border border-navy-900 bg-navy-950/80",
+      "motion-safe:transition motion-safe:duration-300",
+      "hover:-translate-y-1 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10",
+      "focus-within:-translate-y-1 focus-within:border-blue-500 focus-within:shadow-lg focus-within:shadow-blue-500/10",
+      "motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0"
+    ].join(" ")}
+  >
+    <Image
+      src={imgUrl}
+      className="h-14 w-14 object-contain"
+      alt=""
+      width={56}
+      height={56}
+      loading="lazy"
+    />
+
+    <h3 className="text-lg font-bold leading-snug">
+      <a
+        href={repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={codeLabel}
+        className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-blue-500"
       >
         {title}
-      </p>
-    )}
+      </a>
+    </h3>
 
-    {imgUrl && (
-      <div
-        className={cn(
-          "relative h-auto opacity-20 w-max rotate-6 z-50 blur-sm",
-          "transition-all duration-300",
-          "group-hover:blur-none group-hover:-translate-y-1/3 group-hover:opacity-100",
-          active && "blur-none -translate-y-1/3 opacity-100"
-        )}
+    <p className="grow text-sm text-neutral-300">{description}</p>
+
+    <ul className="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <li
+          key={tag}
+          className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-xs font-medium text-neutral-200"
+        >
+          {tag}
+        </li>
+      ))}
+    </ul>
+
+    <div className="flex items-center justify-between gap-4 text-sm font-semibold">
+      <span
+        aria-hidden="true"
+        className="flex items-center gap-1 text-neutral-300 group-hover:text-blue-400 group-focus-within:text-blue-400"
       >
-        <Image src={imgUrl} className="h-32 w-32 object-contain" alt="" width={128} height={128} loading="eager" />
-      </div>
-    )}
-  </>
-);
-const ProjectItem = ({
-  imgUrl,
-  title,
-  link,
-  className,
-  active,
-  onClick
-}: Props): React.ReactNode => {
+        {codeText}
+        <ExternalIcon />
+      </span>
 
-  const elClassName = cn(
-    "relative flex items-center justify-center py-6 transition border bg-navy-950 border-navy-900 rounded-md group px-6 cursor-pointer",
-    "before:w-full before:h-full before:rounded-2xl before:z-10 before:absolute before:inset-0",
-    "hover:border-zinc-400/80",
-    active && "border-zinc-400/80",
-    className
-  );
-
-  return (
-    <>
-      {link ? (
+      {demoUrl && (
         <a
-          href={link}
+          href={demoUrl}
           target="_blank"
-          rel="noreferrer"
-          onClick={onClick}
-          className={elClassName}
+          rel="noopener noreferrer"
+          aria-label={demoLabel}
+          className="relative z-10 flex min-h-8 items-center gap-1 rounded-md px-2 text-cyan-300 hover:text-cyan-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
         >
-          <ProjectItemContent title={title} active={active} imgUrl={imgUrl} />
-        </a>) : (
-        <div
-          className={elClassName}
-        >
-          <ProjectItemContent title={title} active={active} imgUrl={imgUrl} />
-        </div>
+          {demoText}
+          <ExternalIcon />
+        </a>
       )}
-    </>
-  );
-};
+    </div>
+  </li>
+);
 
 export default ProjectItem;

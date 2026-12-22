@@ -1,5 +1,8 @@
 export interface Project {
+  id: string;
   title: string;
   imgUrl: string;
-  link: string;
+  repoUrl: string;
+  demoUrl?: string;
+  tags: string[];
 }
