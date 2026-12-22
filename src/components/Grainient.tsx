@@ -121,66 +121,108 @@ const Grainient = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({
-      webgl: 2,
-      alpha: true,
-      antialias: false,
-      dpr: Math.min(window.devicePixelRatio || 1, 2)
-    });
-
-    const gl = renderer.gl;
-    const canvas = gl.canvas;
-    canvas.style.width = "100%";
-    canvas.style.height = "100%";
-    canvas.style.display = "block";
-    container.appendChild(canvas);
-
-    const geometry = new Triangle(gl);
-    const program = new Program(gl, {
-      vertex,
-      fragment,
-      uniforms: {
-        iResolution:     { value: new Float32Array([1, 1]) },
-        uColorBalance:   { value: colorBalance },
-        uWarpStrength:   { value: warpStrength },
-        uWarpFrequency:  { value: warpFrequency },
-        uWarpAmplitude:  { value: warpAmplitude },
-        uBlendAngle:     { value: blendAngle },
-        uBlendSoftness:  { value: blendSoftness },
-        uRotationAmount: { value: rotationAmount },
-        uNoiseScale:     { value: noiseScale },
-        uGrainAmount:    { value: grainAmount },
-        uGrainScale:     { value: grainScale },
-        uContrast:       { value: contrast },
-        uGamma:          { value: gamma },
-        uSaturation:     { value: saturation },
-        uCenterOffset:   { value: new Float32Array([centerX, centerY]) },
-        uZoom:           { value: zoom },
-        uColor1:         { value: new Float32Array(hexToRgb(color1)) },
-        uColor2:         { value: new Float32Array(hexToRgb(color2)) },
-        uColor3:         { value: new Float32Array(hexToRgb(color3)) },
-      }
-    });
-
-    const mesh = new Mesh(gl, { geometry, program });
-
-    const render = (): void => {
-      const rect = container.getBoundingClientRect();
-      const w = Math.max(1, Math.floor(rect.width));
-      const h = Math.max(1, Math.floor(rect.height));
-      renderer.setSize(w, h);
-      program.uniforms.iResolution.value[0] = gl.drawingBufferWidth;
-      program.uniforms.iResolution.value[1] = gl.drawingBufferHeight;
-      renderer.render({ scene: mesh });
+    // Static fallback built from the same palette, used when WebGL2 is unavailable
+    const applyFallback = (): void => {
+      container.style.background =
+        `radial-gradient(ellipse at 30% 20%, ${color2} 0%, transparent 60%), ` +
+        `linear-gradient(135deg, ${color1} 0%, ${color3} 100%)`;
     };
 
-    const ro = new ResizeObserver(render);
-    ro.observe(container);
-    render();
+    const supportsWebGL2 = (): boolean => {
+      try {
+        const probe = document.createElement("canvas");
+        return probe.getContext("webgl2") !== null;
+      } catch {
+        return false;
+      }
+    };
+
+    if (!supportsWebGL2()) {
+      applyFallback();
+      return;
+    }
+
+    let renderer: Renderer | null = null;
+    let canvas: HTMLCanvasElement | null = null;
+    let ro: ResizeObserver | null = null;
+
+    try {
+      renderer = new Renderer({
+        webgl: 2,
+        alpha: true,
+        antialias: false,
+        dpr: Math.min(window.devicePixelRatio || 1, 2)
+      });
+
+      const gl = renderer.gl;
+      if (!gl) throw new Error("WebGL context unavailable");
+      const activeRenderer = renderer;
+      canvas = gl.canvas as HTMLCanvasElement;
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+      canvas.style.display = "block";
+      container.appendChild(canvas);
+
+      const geometry = new Triangle(gl);
+      const program = new Program(gl, {
+        vertex,
+        fragment,
+        uniforms: {
+          iResolution:     { value: new Float32Array([1, 1]) },
+          uColorBalance:   { value: colorBalance },
+          uWarpStrength:   { value: warpStrength },
+          uWarpFrequency:  { value: warpFrequency },
+          uWarpAmplitude:  { value: warpAmplitude },
+          uBlendAngle:     { value: blendAngle },
+          uBlendSoftness:  { value: blendSoftness },
+          uRotationAmount: { value: rotationAmount },
+          uNoiseScale:     { value: noiseScale },
+          uGrainAmount:    { value: grainAmount },
+          uGrainScale:     { value: grainScale },
+          uContrast:       { value: contrast },
+          uGamma:          { value: gamma },
+          uSaturation:     { value: saturation },
+          uCenterOffset:   { value: new Float32Array([centerX, centerY]) },
+          uZoom:           { value: zoom },
+          uColor1:         { value: new Float32Array(hexToRgb(color1)) },
+          uColor2:         { value: new Float32Array(hexToRgb(color2)) },
+          uColor3:         { value: new Float32Array(hexToRgb(color3)) },
+        }
+      });
+
+      const mesh = new Mesh(gl, { geometry, program });
+
+      const render = (): void => {
+        const rect = container.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(rect.width));
+        const h = Math.max(1, Math.floor(rect.height));
+        activeRenderer.setSize(w, h);
+        program.uniforms.iResolution.value[0] = gl.drawingBufferWidth;
+        program.uniforms.iResolution.value[1] = gl.drawingBufferHeight;
+        activeRenderer.render({ scene: mesh });
+      };
+
+      ro = new ResizeObserver(() => {
+        try { render(); } catch { /* ignore */ }
+      });
+      ro.observe(container);
+      render();
+    } catch {
+      ro?.disconnect();
+      ro = null;
+      if (canvas) {
+        try { container.removeChild(canvas); } catch { /* ignore */ }
+        canvas = null;
+      }
+      applyFallback();
+      return;
+    }
 
     return (): void => {
-      ro.disconnect();
-      try { container.removeChild(canvas); } catch { /* ignore */ }
+      ro?.disconnect();
+      if (canvas) {
+        try { container.removeChild(canvas); } catch { /* ignore */ }
+      }
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // props are constant — WebGL context built once at mount, re-creating on prop change would be expensive
