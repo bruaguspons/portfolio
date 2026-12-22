@@ -4,3 +4,5 @@ allowBuilds:
   unrs-resolver: true
 minimumReleaseAgeExclude:
   - lucide-react@1.52.0
+  - react-hook-form@7.94.0
+  - semantic-release@26.0.3
